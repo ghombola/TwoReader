@@ -234,16 +234,16 @@ fun SeriesGridCard(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .glassCard(RoundedCornerShape(18.dp))
+            .glassCard(RoundedCornerShape(22.dp))
             .clickable(onClick = onClick)
-            .padding(8.dp)
+            .padding(10.dp)
             .testTag("series_card_${group.title}"),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+        verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .aspectRatio(0.68f)
+                .aspectRatio(0.7f)
         ) {
             CoverPoster(
                 coverPath = group.coverPath,
@@ -302,6 +302,15 @@ fun SeriesGridCard(
                 fontSize = 10.sp,
                 color = TextMuted
             )
+            LinearProgressIndicator(
+                progress = { readProgress ?: 0f },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(3.dp)
+                    .clip(CircleShape),
+                color = Accent500,
+                trackColor = Color(0x33FFFFFF)
+            )
         }
     }
 }
@@ -314,7 +323,7 @@ fun SeriesListRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .glassCard(RoundedCornerShape(18.dp))
+            .glassCard(RoundedCornerShape(22.dp))
             .clickable(onClick = onClick)
             .padding(10.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -343,6 +352,17 @@ fun SeriesListRow(
                 text = "${NaturalSort.toFaDigits(group.chapters.size)} فایل · خوانده شده: ${NaturalSort.toFaDigits(group.readCount)}",
                 style = MaterialTheme.typography.bodySmall,
                 color = TextMuted
+            )
+            LinearProgressIndicator(
+                progress = {
+                    if (group.chapters.isEmpty()) 0f else group.readCount.toFloat() / group.chapters.size
+                },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(3.dp)
+                    .clip(CircleShape),
+                color = Accent500,
+                trackColor = Color(0x33FFFFFF)
             )
         }
         Icon(Icons.Rounded.ChevronLeft, contentDescription = null, tint = TextMuted)
