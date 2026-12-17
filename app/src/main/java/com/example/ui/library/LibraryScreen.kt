@@ -261,6 +261,8 @@ fun LibraryScreen(
                                     continueReading = null,
                                     showPromoBanner = false,
                                     hasActiveFilter = hasActiveFilterOrQuery,
+                                    sectionTitle = state.selectedSeries?.let { "فصل‌های «$it»" }
+                                        ?: state.selectedFolderName?.let { "فایل‌های «$it»" },
                                     isGridView = state.isGridView,
                                     onOpenComic = { comic ->
                                         onOpenComic(comic, viewModel.chaptersFor(comic))
@@ -407,9 +409,21 @@ private fun LibraryTopBar(
             }
 
             Column(modifier = Modifier.weight(1f)) {
+                if (drillDownTitle == null) {
+                    Text(
+                        text = "کتابخانهٔ شخصی",
+                        fontSize = 10.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Accent300
+                    )
+                }
                 Text(
                     text = drillDownTitle ?: "TwoReader",
-                    style = MaterialTheme.typography.titleMedium,
+                    style = if (drillDownTitle == null) {
+                        MaterialTheme.typography.titleLarge
+                    } else {
+                        MaterialTheme.typography.titleMedium
+                    },
                     fontWeight = FontWeight.ExtraBold,
                     color = TextPrimary,
                     maxLines = 1,
@@ -796,6 +810,14 @@ private fun SeriesLibraryView(
             item(span = { GridItemSpan(maxLineSpan) }) {
                 TwoMangaPromoBanner()
             }
+            item(span = { GridItemSpan(maxLineSpan) }) {
+                LibrarySectionHeading(
+                    title = if (hasActiveFilter) "نتایج جستجو" else "سری‌های شما",
+                    subtitle = "مجموعه‌های آماده برای ادامهٔ مطالعه",
+                    count = seriesGroups.size,
+                    countLabel = "سری"
+                )
+            }
             items(seriesGroups, key = { it.title }) { group ->
                 SeriesGridCard(group = group, onClick = { onSeriesClick(group) })
             }
@@ -813,6 +835,14 @@ private fun SeriesLibraryView(
             item {
                 TwoMangaPromoBanner()
             }
+            item {
+                LibrarySectionHeading(
+                    title = if (hasActiveFilter) "نتایج جستجو" else "سری‌های شما",
+                    subtitle = "مجموعه‌های آماده برای ادامهٔ مطالعه",
+                    count = seriesGroups.size,
+                    countLabel = "سری"
+                )
+            }
             items(seriesGroups, key = { it.title }) { group ->
                 SeriesListRow(group = group, onClick = { onSeriesClick(group) })
             }
@@ -826,6 +856,7 @@ private fun ComicCollectionView(
     continueReading: ComicEntity?,
     showPromoBanner: Boolean,
     hasActiveFilter: Boolean,
+    sectionTitle: String? = null,
     isGridView: Boolean,
     onOpenComic: (ComicEntity) -> Unit,
     onToggleRead: (ComicEntity) -> Unit,
@@ -857,6 +888,14 @@ private fun ComicCollectionView(
                     TwoMangaPromoBanner()
                 }
             }
+            item(span = { GridItemSpan(maxLineSpan) }) {
+                LibrarySectionHeading(
+                    title = if (hasActiveFilter) "نتایج جستجو" else sectionTitle ?: "همهٔ فایل‌ها",
+                    subtitle = "آثار موجود در کتابخانه",
+                    count = comics.size,
+                    countLabel = "فایل"
+                )
+            }
             items(comics, key = { it.uriString }) { comic ->
                 ComicGridCard(
                     comic = comic,
@@ -881,6 +920,14 @@ private fun ComicCollectionView(
                     TwoMangaPromoBanner()
                 }
             }
+            item {
+                LibrarySectionHeading(
+                    title = if (hasActiveFilter) "نتایج جستجو" else sectionTitle ?: "همهٔ فایل‌ها",
+                    subtitle = "آثار موجود در کتابخانه",
+                    count = comics.size,
+                    countLabel = "فایل"
+                )
+            }
             items(comics, key = { it.uriString }) { comic ->
                 ComicListRow(
                     comic = comic,
@@ -889,6 +936,48 @@ private fun ComicCollectionView(
                     onRemove = { onRemove(comic) }
                 )
             }
+        }
+    }
+}
+
+@Composable
+private fun LibrarySectionHeading(
+    title: String,
+    subtitle: String,
+    count: Int,
+    countLabel: String
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 4.dp, vertical = 4.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.ExtraBold,
+                color = TextPrimary
+            )
+            Text(
+                text = subtitle,
+                style = MaterialTheme.typography.bodySmall,
+                color = TextMuted
+            )
+        }
+        Box(
+            modifier = Modifier
+                .glassCard(CircleShape, active = true)
+                .padding(horizontal = 12.dp, vertical = 7.dp)
+        ) {
+            Text(
+                text = "${NaturalSort.toFaDigits(count)} $countLabel",
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Bold,
+                color = Accent200
+            )
         }
     }
 }
