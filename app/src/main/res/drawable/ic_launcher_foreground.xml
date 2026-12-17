@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Left page filled -->
+    <path
+        android:fillColor="#FAF5FF"
+        android:pathData="M24,33 C34,30 44,31 52,37 L52,75 C44,70 34,69 24,72 Z" />
+    <!-- Right page filled with soft lavender -->
+    <path
+        android:fillColor="#D8B4FE"
+        android:pathData="M84,33 C74,30 64,31 56,37 L56,75 C64,70 74,69 84,72 Z" />
+    <!-- Center spine glow -->
+    <path
+        android:fillColor="#A855F7"
+        android:pathData="M52,37 L56,37 L56,75 L52,75 Z" />
+    <!-- Comic panel accent lines on left page -->
+    <path
+        android:fillColor="#6D28D9"
+        android:pathData="M29,41 L47,42 L47,46 L29,45 Z" />
+    <path
+        android:fillColor="#7C3AED"
+        android:pathData="M29,50 L47,51 L47,63 L29,62 Z" />
+    <!-- Accent sparkle on top right -->
+    <path
+        android:fillColor="#F3E8FF"
+        android:pathData="M71,44 L73,49 L78,51 L73,53 L71,58 L69,53 L64,51 L69,49 Z" />
+</vector>

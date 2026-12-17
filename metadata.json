@@ -1,0 +1,6 @@
+{
+  "name": "TwoReader",
+  "description": "Native manga, manhwa, and comic reader supporting ZIP, CBZ, CBR, and PDF with Liquid Glass UI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
